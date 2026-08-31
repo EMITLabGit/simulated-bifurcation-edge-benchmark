@@ -17,7 +17,17 @@ CUDA version was confirmed as 12.6 via `jtop` and `nvidia-smi`.
 
 ## PyTorch
 
-The stock PyPI wheel does not work on Jetson. Use the NVIDIA aarch64 build:
+The stock PyPI wheel does not work on Jetson. Use the NVIDIA aarch64 build.
+
+Note on the wheel path: the URL below points at NVIDIA's `jp/v61` directory,
+built for JetPack 6.1, while the benchmark board runs JetPack 6.2.1. This is
+deliberate and not a version mismatch. JetPack 6.1 (Jetson Linux 36.4) and
+JetPack 6.2.x (Jetson Linux 36.4.3 and later) both ship CUDA 12.6 on an
+Ubuntu 22.04 / Python 3.10 root filesystem, so the `cp310` aarch64 wheel built
+against CUDA 12.6 installs and runs unchanged on 6.2.1. Confirm the installed
+JetPack with `sudo apt-cache show nvidia-jetpack` and CUDA with `nvcc --version`
+before assuming a different wheel is needed.
+
 
     export TORCH_INSTALL=https://developer.download.nvidia.com/compute/redist/jp/v61/pytorch/torch-2.5.0a0+872d972e41.nv24.08.17622132-cp310-cp310-linux_aarch64.whl
     python3 -m pip install --upgrade pip
