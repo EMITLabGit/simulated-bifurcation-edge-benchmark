@@ -1,0 +1,43 @@
+This repository contains a modified copy of the Simulated Bifurcation (SB)
+algorithm for Python by Romain Ageron, Thomas Bouquet and Lorenzo Pugliese,
+distributed under the MIT License:
+
+    https://github.com/bqth29/simulated-bifurcation-algorithm
+
+The upstream copyright notice and license are reproduced in LICENSE.
+
+Modifications made by the authors of this repository, all confined to
+src/simulated_bifurcation/:
+
+1. Pumping schedule replaced. The upstream time-dependent adiabatic pumping
+   schedule is replaced by two constant, directly configurable coefficients:
+   a self-coupling coefficient (alpha) and an adjacency-coupling coefficient
+   (beta), following the compute-in-memory formulation of Dee et al.
+   (arXiv:2504.10384). The time step (dt) and an optional injected noise term
+   (zeta) are exposed as configurable parameters through sb.set_env().
+
+2. Adjacency-coupling normalization. beta is rescaled by
+   sqrt(N-1) / (2 * ||J||_F) so that a single value of beta has the same
+   meaning against an unstructured starting state at any problem size.
+
+3. Numeric data types. Support added for FP64, FP32, FP16 and INT8. The INT8
+   variant is fixed-point: oscillator state is stored as 8-bit integers with
+   six fractional bits, elementwise integrator updates are widened to INT32 to
+   prevent overflow, and the per-step matrix multiplication is performed in
+   FP32 on cast operands, since PyTorch's generic matrix multiply does not
+   accept integer operands.
+
+4. Instrumentation. Internal per-iteration and per-step timing, RAM sampling,
+   and cudaProfilerStart/Stop bracketing of the SB hot loop for use with
+   NVIDIA Nsight Compute.
+
+If you use this code, please cite the upstream library as its authors request:
+
+    @software{Ageron_Simulated_Bifurcation_SB_2023,
+        author  = {Ageron, Romain and Bouquet, Thomas and Pugliese, Lorenzo},
+        month   = apr,
+        title   = {{Simulated Bifurcation (SB) algorithm for Python}},
+        url     = {https://github.com/bqth29/simulated-bifurcation-algorithm},
+        version = {2.1.0.dev0},
+        year    = {2025},
+    }

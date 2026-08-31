@@ -1,0 +1,10 @@
+./rudy -rnd_graph 60 30 6000 > Input_Graphs/g60_30_6000.txt
+./rudy -rnd_graph 60 30 6001 > Input_Graphs/g60_30_6001.txt
+./rudy -rnd_graph 60 30 6002 > Input_Graphs/g60_30_6002.txt
+./rudy -rnd_graph 60 30 6003 > Input_Graphs/g60_30_6003.txt
+./rudy -rnd_graph 60 30 6004 > Input_Graphs/g60_30_6004.txt
+./rudy -rnd_graph 60 30 6005 > Input_Graphs/g60_30_6005.txt
+./rudy -rnd_graph 60 30 6006 > Input_Graphs/g60_30_6006.txt
+./rudy -rnd_graph 60 30 6007 > Input_Graphs/g60_30_6007.txt
+./rudy -rnd_graph 60 30 6008 > Input_Graphs/g60_30_6008.txt
+./rudy -rnd_graph 60 30 6009 > Input_Graphs/g60_30_6009.txt

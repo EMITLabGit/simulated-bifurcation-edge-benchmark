@@ -1,0 +1,2 @@
+Precision,Agents,MaxSteps,SamplingPeriod,ConvergenceThreshold,UseWindow,ExecutionTime(s),MemoryDelta(MB),BestValue
+int10,10,5000,10,10,False,1.3450022629999694,-5,-2095103.0

@@ -1,0 +1,24 @@
+N=100  GT=1433  E/2=1238  chance ratio=86.36%
+  steps=  5  acc=92.17  succ2=0.00  eta=0.426
+  steps= 10  acc=96.14  succ2=0.00  eta=0.717
+  steps= 20  acc=98.65  succ2=1.00  eta=0.901
+  steps= 30  acc=99.34  succ2=1.00  eta=0.951
+  steps= 45  acc=99.76  succ2=1.00  eta=0.982
+  steps= 60  acc=99.88  succ2=1.00  eta=0.991
+  steps= 82  acc=99.89  succ2=1.00  eta=0.992
+  steps=110  acc=99.98  succ2=1.00  eta=0.999
+N=1000  GT=130959  E/2=124875  chance ratio=95.35%
+  steps=  2  acc=96.13  succ2=0.00  eta=0.166
+  steps=  4  acc=96.41  succ2=0.00  eta=0.227
+  steps=  6  acc=96.85  succ2=0.00  eta=0.322
+  steps=  8  acc=97.43  succ2=0.00  eta=0.447
+  steps= 12  acc=98.12  succ2=1.00  eta=0.594
+  steps= 16  acc=98.66  succ2=1.00  eta=0.711
+  steps= 24  acc=99.18  succ2=1.00  eta=0.824
+N=4500  GT=2587863  E/2=2530688  chance ratio=97.79%
+  steps=  1  acc=97.95  succ2=0.00  eta=0.071
+  steps=  2  acc=98.06  succ2=1.00  eta=0.123
+  steps=  3  acc=98.12  succ2=1.00  eta=0.149
+  steps=  5  acc=98.29  succ2=1.00  eta=0.227
+  steps=  8  acc=98.71  succ2=1.00  eta=0.417
+  steps= 12  acc=99.04  succ2=1.00  eta=0.567

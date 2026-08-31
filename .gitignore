@@ -1,0 +1,18 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Generated problem instances: regenerate with graph_generation/README.md
+MAXCUT_datasets/
+
+# Raw Nsight Compute output (GB-scale); only the summarized metrics are tracked
+sb_profile/
+*.ncu-rep
+
+# Local outputs
+sweep_out/
+trt_engines/
