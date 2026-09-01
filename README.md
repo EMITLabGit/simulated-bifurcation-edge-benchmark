@@ -42,45 +42,56 @@ additionally needs `jtop` (jetson-stats).
 
 ## Reproducing each figure and table
 
-Run everything from the repository root. The instances must be generated first.
+Run everything from the repository root (or set `SB_REPO` to it). The instances
+must be generated first.
+
+**Read [`results/README.md`](results/README.md) before using any data here.**
+Three generations of timing data are kept, and only `results/benchmark_results/sync_fix/`
+backs the numbers in the paper. The earlier `fixed_iterations/` and
+`to_convergence/` directories are retained for transparency and are superseded.
 
 | Paper item | Produced by |
 |---|---|
-| Fig. 1 (α–β parameter maps), Fig. 2 (reliable grid share), Fig. 3 (β band scaling), Table I (per-size operating points) | `phase_sweep_all.py` |
+| Fig. 1 (alpha-beta parameter maps), Fig. 2 (reliable grid share), Fig. 3 (beta band scaling), Table I (per-size operating points) | `phase_sweep_all.py` |
 | Fig. 4 (convergence curves), Fig. 5 (iterations vs. size) | `convergence_curves.py` |
-| Fig. 6 (per-iteration compute time) | `run_test.py` → `plot_per_iteration.py` |
-| Fig. 7, Fig. 8 (time to solution, CPU vs. GPU) | `plot_total_series.py` |
-| Fig. 9 (batch scaling), Table II (free batch) | `sb_profile_run.py` |
-| Tables III–IV (Nsight Compute kernel metrics) | `sb_profile_run.py` |
+| Fig. 6 (per-iteration compute time) | `sync_fix/cpu_periter.py`, `sync_fix/locked_periter.py` -> `sync_fix/plot_cpu.py`, `sync_fix/plot_locked.py` |
+| Fig. 7, Fig. 8 (time to solution, CPU vs. GPU) | `sync_fix/conv_sweep.py`, `sync_fix/cpu_conv_v2.py` -> `sync_fix/plot_locked.py`, `sync_fix/conv_analyze.py` |
+| Fig. 9 (batch scaling), Table II (free batch) | `sync_fix/batch_scaling_v4.py` -> `sync_fix/plot_batch_scaling_v4.py` |
+| Tables III-IV (Nsight Compute kernel metrics) | `sb_profile_run.py` -> `sync_fix/plot_ncu_utilization.py` |
 | Best-found reference cuts | `agent_sweep_gt.py` |
+
+(`sync_fix/` above is short for `results/benchmark_results/sync_fix/`.)
 
 Usage for each script is in its module docstring.
 
-### How the time-to-solution figures are computed
+### How the time-to-solution figures are measured
 
-Figures 7 and 8 are **not** a single wall-clock measurement of a run-until-
-converged loop. As stated in the paper, time to solution is the product of two
-separately measured quantities:
-
-    total_ms(seed) = per_iteration_time(seed, device, dtype) × iterations(size)
-
-`plot_total_series.py` forms this product. The per-iteration times come from
-`results/benchmark_results/fixed_iterations/` (fixed 1000-step runs, one agent);
-the iteration counts come from the convergence study at the operating point
-α = 0.3, β = 1.0, Δt = 0.4:
+Figures 7 and 8 are direct end-to-end measurements, not a product of two other
+quantities. Each graph is run for exactly the converged iteration count for its
+size, at the operating point alpha = 0.3, beta = 1.0, dt = 0.4, and the
+wall-clock time of that run is recorded in `sync_fix/conv_locked.csv` (GPU) and
+`sync_fix/maxcut_cpu_conv.csv` (CPU), ten seed graphs per size:
 
 | N | 100 | 500 | 1000 | 1500 | 2000 | 2500 | 3000 | 3500 | 4000 | 4500 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | iterations | 82 | 22 | 16 | 12 | 10 | 8 | 7 | 6 | 5 | 5 |
 
-This is valid because the per-iteration time is parameter-independent: it
-depends on the graph size, device and data type, not on α, β or Δt.
+Two older scripts in the repository root, `plot_per_iteration.py` and
+`plot_total_series.py`, instead read the superseded `fixed_iterations/` data and
+form the product `per_iteration_time x iterations`. They are kept as a record of
+the earlier analysis and **do not reproduce the figures in the paper**. Likewise
+`bench_to_convergence.py` writes into the superseded `to_convergence/`
+directory.
 
-`bench_to_convergence.py` performs the direct end-to-end measurement instead.
-Its output in `results/benchmark_results/to_convergence/` was recorded before
-the coupling-parameter correction and therefore uses a superseded operating
-point. It is retained for transparency and is **not** used for any figure in the
-paper. Re-run the script to regenerate it at the current operating point.
+### The integrator synchronization fix
+
+Timing data recorded before 2026-07-04 is not comparable with what the paper
+reports. The integrator forced a GPU-to-CPU synchronization on every step, so
+per-iteration time measured serialized compute plus launch cost rather than a
+pipelined stream. `results/benchmark_results/sync_fix/README.md` documents the
+five causes, the fix, and a bit-identity check confirming the numerics are
+unchanged: with fixed seeds the spins from the fixed code are identical to the
+old code for every data type, on CPU and CUDA.
 
 ## Timing methodology
 
@@ -90,9 +101,13 @@ substantially slower than subsequent identical runs, which we attribute to
 one-time environment and library initialization (CUDA context creation, kernel
 selection and autotuning, allocator warm-up) rather than to the solver.
 
-Batch-scaling and Nsight Compute measurements are taken with GPU clocks pinned
-by `jetson_clocks`; `sb_profile_run.py` refuses to run if the clocks are not
-locked.
+All GPU timings reported in the paper are taken with the GPU clocks pinned by
+`jetson_clocks`, so that measurements at different problem sizes are not
+separated by frequency scaling; `sb_profile_run.py` refuses to run if the clocks
+are not locked. The locked-clock and batch-scaling runs additionally require the
+SoC over-current event counter to stay at zero for the whole run, recorded as the
+`oc3` column in several CSVs, so that a throttling event invalidates the run
+instead of silently biasing it.
 
 Injected noise (ζ) is disabled for all reported results. It was evaluated and
 found to have no significant effect on solution quality at the sizes and
