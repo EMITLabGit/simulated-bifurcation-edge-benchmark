@@ -54,10 +54,11 @@ backs the numbers in the paper. The earlier `fixed_iterations/` and
 |---|---|
 | Fig. 1 (alpha-beta parameter maps), Fig. 2 (reliable grid share), Fig. 3 (beta band scaling), Table I (per-size operating points) | `phase_sweep_all.py` |
 | Fig. 4 (convergence curves), Fig. 5 (iterations vs. size) | `convergence_curves.py` |
+| Table II (solution quality by data type) | `sync_fix/conv_sweep.py` -> `sync_fix/conv_analyze.py` |
 | Fig. 6 (per-iteration compute time) | `sync_fix/cpu_periter.py`, `sync_fix/locked_periter.py` -> `sync_fix/plot_cpu.py`, `sync_fix/plot_locked.py` |
 | Fig. 7, Fig. 8 (time to solution, CPU vs. GPU) | `sync_fix/conv_sweep.py`, `sync_fix/cpu_conv_v2.py` -> `sync_fix/plot_locked.py`, `sync_fix/conv_analyze.py` |
-| Fig. 9 (batch scaling), Table II (free batch) | `sync_fix/batch_scaling_v4.py` -> `sync_fix/plot_batch_scaling_v4.py` |
-| Tables III-IV (Nsight Compute kernel metrics) | `sb_profile_run.py` -> `sync_fix/plot_ncu_utilization.py` |
+| Fig. 9 (batch scaling), Table III (free batch) | `sync_fix/batch_scaling_v4.py` -> `sync_fix/plot_batch_scaling_v4.py` |
+| Tables IV-V (Nsight Compute kernel metrics) | `sb_profile_run.py` -> `sync_fix/plot_ncu_utilization.py` |
 | Best-found reference cuts | `agent_sweep_gt.py` |
 
 (`sync_fix/` above is short for `results/benchmark_results/sync_fix/`.)

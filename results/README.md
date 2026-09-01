@@ -32,15 +32,16 @@ repository root, or set `SB_REPO` to the repository root.
 | Fig. 6, GPU per-iteration time | `periter_locked.csv` | `locked_periter.py` | `plot_locked.py` |
 | Fig. 7, Fig. 8, time to solution (GPU) | `conv_locked.csv` | `conv_sweep.py`, `conv_gpu_v2.py` | `plot_locked.py`, `conv_analyze.py` |
 | Fig. 7, Fig. 8, time to solution (CPU) | `maxcut_cpu_conv.csv`, `cpu_conv_v2.csv` | `cpu_conv_v2.py` | `plot_decomp.py` |
+| Table II, solution quality by data type | `conv_locked.csv` cut column vs. `../../course_grain_ground_truths.csv` | `conv_sweep.py` | `conv_analyze.py` |
 | MAXCUT vs. QUBO equivalence (Sec. IV) | `cpu_interleaved.csv`, `qubo_*_periter.csv`, `qubo_*_conv.csv` | `cpu_interleaved.py`, `conv_gpu_v2.py` | — |
-| Table II, free batch | `batch_scaling_v4.csv` | `batch_scaling_v4.py` | `plot_batch_scaling_v4.py` |
+| Table III, free batch | `batch_scaling_v4.csv` | `batch_scaling_v4.py` | `plot_batch_scaling_v4.py` |
 | Fig. 9, batch scaling | `batch_scaling_v4.csv` | `batch_scaling_v4.py` | `plot_batch_scaling_v4.py` |
-| Tables III–IV, kernel metrics | `../../verify/ncu_summary.csv`, `../../verify/ncu_batch50.csv` | `sb_profile_run.py` | `plot_ncu_utilization.py` |
+| Tables IV–V, kernel metrics | `../../verify/ncu_summary.csv`, `../../verify/ncu_batch50.csv` | `sb_profile_run.py` | `plot_ncu_utilization.py` |
 | Sync-fix before/after evidence | `periter_before.csv`, `periter_after.csv`, `conv_before.csv`, `conv_after.csv` | `periter_sweep.py`, `conv_sweep.py` | `plot_compare.py`, `conv_analyze.py` |
 
-`sync_fix/README.md` also reports mean solution accuracy per data type at the
-paper's operating point over all one hundred instances, which the manuscript
-itself does not tabulate.
+`sync_fix/README.md` reports the same per-data-type accuracy figures that appear
+as Table II of the paper, together with the bit-identity check for the
+synchronization fix.
 
 ## Measurement protocol
 
