@@ -1,0 +1,9 @@
+[23:46:58] quiet med=22.29 p90=22.34
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+cuda fp64 N=4500 done
+TTS-ETA-COMPLETE
