@@ -1,0 +1,74 @@
+cuda fp16 N=100 done
+cuda fp32 N=100 done
+cuda fp64 N=100 done
+cuda int8 N=100 done
+cuda int8_rn N=100 done
+cuda fp16 N=500 done
+cuda fp32 N=500 done
+cuda fp64 N=500 done
+cuda int8 N=500 done
+cuda int8_rn N=500 done
+cuda fp16 N=1000 done
+cuda fp32 N=1000 done
+cuda fp64 N=1000 done
+cuda int8 N=1000 done
+cuda int8_rn N=1000 done
+cuda fp16 N=1500 done
+cuda fp32 N=1500 done
+cuda fp64 N=1500 done
+cuda int8 N=1500 done
+cuda int8_rn N=1500 done
+cuda fp16 N=2000 done
+cuda fp32 N=2000 done
+cuda fp64 N=2000 done
+cuda int8 N=2000 done
+cuda int8_rn N=2000 done
+cuda fp16 N=2500 done
+cuda fp32 N=2500 done
+cuda fp64 N=2500 done
+cuda int8 N=2500 done
+cuda int8_rn N=2500 done
+cuda fp16 N=3000 done
+cuda fp32 N=3000 done
+cuda fp64 N=3000 done
+cuda int8 N=3000 done
+cuda int8_rn N=3000 done
+cuda fp16 N=3500 done
+  oc3 moved 0->1; repeating
+cuda fp32 N=3500 done
+cuda fp64 N=3500 done
+cuda int8 N=3500 done
+cuda int8_rn N=3500 done
+cuda fp16 N=4000 done
+cuda fp32 N=4000 done
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+cuda fp64 N=4000 done
+cuda int8 N=4000 done
+cuda int8_rn N=4000 done
+cuda fp16 N=4500 done
+cuda fp32 N=4500 done
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+Traceback (most recent call last):
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/sweep_out/revision/jetson_tts_eta.py", line 18, in <module>
+    solve(A0, dt, K, ag, dev)
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/sweep_out/revision/_common.py", line 53, in solve
+    spins, _v, t = sb.minimize(A, domain="spin", device=device, dtype=torch.int8 if rn else dtype,
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/src/simulated_bifurcation/simulated_bifurcation.py", line 414, in minimize
+    result, evaluation, execution_time = model.minimize(
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/src/simulated_bifurcation/core/quadratic_polynomial.py", line 710, in minimize
+    return self.__optimize(
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/src/simulated_bifurcation/core/quadratic_polynomial.py", line 573, in __optimize
+    ising_equivalent = self.to_ising(domain)
+  File "${SB_REPO:-$HOME/simulated-bifurcation-edge-benchmark}/src/simulated_bifurcation/core/quadratic_polynomial.py", line 378, in to_ising
+    -0.5
+RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/pytorch/c10/cuda/CUDACachingAllocator.cpp":838, please report a bug to PyTorch. 

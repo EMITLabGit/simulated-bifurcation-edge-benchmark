@@ -1,0 +1,37 @@
+[23:14:34] quiet med=22.33 p90=22.40
+[23:14:56] quiet med=22.31 p90=22.40
+fp16 N=2000 done
+[23:15:18] quiet med=22.31 p90=22.36
+[23:15:39] quiet med=22.29 p90=22.33
+fp32 N=2000 done
+[23:16:07] quiet med=22.31 p90=22.34
+[23:16:30] quiet med=22.29 p90=22.35
+fp16 N=2500 done
+[23:16:53] quiet med=22.30 p90=22.39
+[23:17:18] quiet med=22.17 p90=22.33
+fp32 N=2500 done
+[23:17:57] quiet med=22.22 p90=22.28
+[23:18:21] quiet med=22.21 p90=22.24
+fp16 N=3000 done
+[23:18:46] quiet med=22.18 p90=22.23
+[23:19:20] quiet med=22.20 p90=22.23
+fp32 N=3000 done
+[23:20:17] quiet med=22.17 p90=22.21
+[23:20:48] quiet med=22.17 p90=22.21
+fp16 N=3500 done
+[23:21:22] quiet med=22.19 p90=22.23
+[23:22:06] quiet med=22.20 p90=22.24
+fp32 N=3500 done
+[23:23:20] quiet med=22.16 p90=22.20
+[23:23:51] quiet med=22.19 p90=22.21
+fp16 N=4000 done
+[23:24:26] quiet med=22.20 p90=22.24
+[23:25:19] quiet med=22.20 p90=22.24
+fp32 N=4000 done
+[23:26:49] quiet med=22.16 p90=22.19
+[23:27:37] quiet med=22.19 p90=22.31
+fp16 N=4500 done
+[23:28:32] quiet med=22.19 p90=22.23
+[23:29:42] quiet med=22.17 p90=22.32
+fp32 N=4500 done
+TAIL-FAST-COMPLETE

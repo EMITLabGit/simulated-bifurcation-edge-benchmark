@@ -1,16 +1,29 @@
-# Benchmarking GPU-Accelerated Simulated Bifurcation for MAXCUT and QUBO at the Edge
+# Simulated Bifurcation, Tabu Search and SA on the Jetson Orin Nano: Code and Data
 
-Code and measurement data for:
+This repository holds the code and measurement data for two versions of one study.
 
-> T. D. Tanaka, T. Sinn and S. Moazeni, "Benchmarking GPU-Accelerated Simulated
-> Bifurcation for MAXCUT and QUBO at the Edge," submitted to *IEEE Transactions
-> on Emerging Topics in Computing*, 2026.
+**Current version** (everything in [`revision/`](revision/README.md)):
 
-This repository contains the modified Simulated Bifurcation solver used in the
-paper, the benchmark drivers, the plotting scripts, and the raw result files
-behind every figure and table. It does **not** contain the problem instances;
-see [`graph_generation/README.md`](graph_generation/README.md) for the generator
-and seed list that reproduce them exactly.
+> T. D. Tanaka, T. Sinn and S. Moazeni, "The Limits of Edge Software for MAXCUT and QUBO: Tabu Search,
+> Simulated Annealing and Simulated Bifurcation on a Jetson Orin Nano," submitted, 2027.
+
+[`revision/README.md`](revision/README.md) maps every figure and table of that paper to the script and
+data behind it. It reuses this repository's SB library (`src/`), instance recipe (`graph_generation/`),
+parameter sweeps (`results/phase_all/`) and timing data (`results/benchmark_results/sync_fix/`, `verify/`).
+
+**Earlier version** (the rest of this page and the top-level files):
+
+> T. D. Tanaka, T. Sinn and S. Moazeni, "Benchmarking GPU-Accelerated Simulated Bifurcation for MAXCUT
+> and QUBO at the Edge," 2026. Not published; superseded by the current version.
+
+The figure and table numbers below refer to that earlier manuscript.
+
+## Earlier version
+
+This part of the repository contains the modified Simulated Bifurcation solver, the benchmark drivers,
+the plotting scripts, and the raw result files behind every figure and table of the earlier manuscript.
+It does **not** contain the problem instances; see [`graph_generation/README.md`](graph_generation/README.md)
+for the generator and seed list that reproduce them exactly.
 
 ## Platform
 
@@ -39,6 +52,7 @@ additionally needs `jtop` (jetson-stats).
     results/                     raw measurement data behind the paper's figures
     ConvergenceParameters/       per-size time steps and convergence step counts
     verify/                      independent cross-checks of claims in the paper
+    revision/                    current version: optimized tabu, SA and SB solvers, Jetson runs, analysis
 
 ## Reproducing each figure and table
 

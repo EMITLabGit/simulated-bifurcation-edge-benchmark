@@ -1,0 +1,11 @@
+# Run 9b (clean repeat of the run 9 high-quality section; use these), TTS99 ms of mean-removed ballistic SB. try1/tts.csv sha256 f700cf89... on the Jetson, sweep_out/edge/run9b_tts/try1
+target,N,ms,agents,K,p
+0.95,1000,2.05,32,32,1.00
+0.95,2000,6.32,32,32,1.00
+0.95,4500,33.78,32,32,1.00
+0.99,1000,4.98,32,100,1.00
+0.99,2000,17.58,32,125,0.99
+0.99,4500,98.34,32,125,0.99
+0.995,1000,7.36,64,125,1.00
+0.995,2000,45.71,64,150,0.92
+0.995,4500,180.46,64,200,1.00
